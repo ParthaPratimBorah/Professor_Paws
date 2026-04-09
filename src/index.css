@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fredoka One", system-ui, sans-serif;
+  
+  --color-sage: #829c82;
+  --color-sage-light: #e2e8e2;
+  --color-sage-dark: #5d705d;
+  --color-amber: #d97706;
+  --color-amber-light: #fef3c7;
+  --color-cocoa: #4a3728;
+  --color-cocoa-light: #d2b48c;
+  --color-clay: #b45309;
+  --color-clay-light: #ffedd5;
+  --color-app-bg: #fdfbf7;
+  --color-app-text: #4a3728;
+  --color-app-text-light: #8c786a;
+}
+
+body {
+  background-color: var(--color-app-bg);
+  color: var(--color-app-text);
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-sage-light);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-sage);
+}

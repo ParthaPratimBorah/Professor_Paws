@@ -1,0 +1,136 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: users
+    // Document ID: {uid}
+    // Fields:
+    //   - uid: string (required) - Firebase Auth UID
+    //   - username: string (required) - Unique username
+    //   - displayName: string (optional) - User's display name
+    //   - avatarColor: string (optional) - Sloth color hex
+    //   - slothName: string (required) - Custom name for the sloth
+    //   - coins: number (optional) - User's current coins
+    //   - totalCoinsEarned: number (optional) - Total coins earned
+    //   - streak: number (optional) - Current study streak
+    //   - lastStudyDate: string (optional) - Last study date
+    //   - totalMinutes: number (optional) - Total minutes studied
+    //   - todayMinutes: number (optional) - Minutes studied today
+    //   - dailyGoalMinutes: number (optional) - Daily goal in minutes
+    //   - totalSessions: number (optional) - Total sessions completed
+    //   - unlockedItemIds: list (optional) - List of unlocked item IDs
+    //   - equippedItemIds: list (optional) - List of equipped item IDs
+    //   - hunger: number (optional) - Current hunger level
+    //   - createdAt: number (optional) - Creation timestamp
+    //
+    // Collection: tasks
+    // Document ID: {taskId}
+    // Path: /users/{uid}/tasks/{taskId}
+    // Fields:
+    //   - id: string (required) - Task ID
+    //   - text: string (required) - Task text
+    //   - subjectId: string (optional) - Subject ID
+    //   - done: bool (required) - Task completion status
+    //   - createdAt: number (required) - Creation timestamp
+    //   - userId: string (required) - Owner's UID
+    //
+    // Collection: sessions
+    // Document ID: {sessionId}
+    // Path: /users/{uid}/sessions/{sessionId}
+    // Fields:
+    //   - id: string (required) - Session ID
+    //   - duration: number (required) - Session duration in minutes
+    //   - timestamp: number (required) - Session timestamp
+    //   - type: string (required) - 'focus' or 'break'
+    //   - subjectId: string (optional) - Subject ID
+    //   - userId: string (required) - Owner's UID
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' ||
+          (request.auth.token.email == "teaupcup@gmail.com" && request.auth.token.email_verified == true));
+    }
+
+    function isValidEmail(email) {
+      return email is string && email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function isValidUser(data) {
+      return data.username is string && data.username.size() >= 3 && data.username.size() <= 20 &&
+             data.slothName is string && data.slothName.size() > 0 && data.slothName.size() <= 50 &&
+             (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 50)) &&
+             (!('avatarColor' in data) || (data.avatarColor is string)) &&
+             (!('coins' in data) || (data.coins is number)) &&
+             (!('hunger' in data) || (data.hunger is number));
+    }
+
+    function isValidTask(data) {
+      return data.text is string && data.text.size() > 0 && data.text.size() <= 200 &&
+             data.done is bool &&
+             data.userId == request.auth.uid;
+    }
+
+    function isValidSession(data) {
+      return data.duration is number && data.duration > 0 &&
+             data.type in ['focus', 'break'] &&
+             data.userId == request.auth.uid;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isOwner(uid) && isValidUser(request.resource.data);
+      allow update: if isOwner(uid) && isValidUser(request.resource.data) && 
+                      request.resource.data.username == resource.data.username; // Username immutable
+      allow delete: if isAdmin();
+
+      match /tasks/{taskId} {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && isValidTask(request.resource.data);
+        allow update: if isOwner(uid) && isValidTask(request.resource.data);
+        allow delete: if isOwner(uid);
+      }
+
+      match /sessions/{sessionId} {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && isValidSession(request.resource.data);
+        allow update: if isOwner(uid) && isValidSession(request.resource.data);
+        allow delete: if isOwner(uid);
+      }
+    }
+
+    match /usernames/{username} {
+      allow get: if true; // Allow checking if username exists
+      allow create: if isAuthenticated() && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if false; // Usernames are permanent for now
+    }
+
+    match /test/connection {
+      allow read: if true;
+    }
+  }
+}
