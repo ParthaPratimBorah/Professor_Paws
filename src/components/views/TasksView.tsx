@@ -25,60 +25,64 @@ export const TasksView = ({
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: -20 }}
-      className="space-y-6"
+      className="space-y-6 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-8 lg:items-start"
     >
-      <div className="flex items-center gap-2 mb-1">
-        <h2 className="text-2xl">My Tasks</h2>
+      <div className="lg:col-span-12 mb-2">
+        <div className="flex items-center gap-2 mb-1">
+          <h2 className="text-2xl font-display text-sage-dark">My Tasks</h2>
+        </div>
+        <p className="text-app-text-light text-sm font-bold">{state.tasks.filter(t => !t.done).length} tasks remaining</p>
       </div>
-      <p className="text-app-text-light text-sm font-bold">{state.tasks.filter(t => !t.done).length} tasks remaining</p>
 
-      <div className="bg-white p-5 rounded-3xl shadow-sm border border-sage-light">
-        <p className="font-bold text-sm mb-3">➕ Add New Task</p>
-        <form onSubmit={(e) => {
-          e.preventDefault();
-          const form = e.target as any;
-          addTask(form.task.value, form.subject.value || 'General');
-          form.reset();
-        }}>
-          <input 
-            name="task"
-            placeholder="What do you need to study?"
-            className="w-full px-4 py-3 rounded-xl border-2 border-sage-light bg-app-bg focus:border-sage-dark outline-none mb-3 text-sm font-bold"
-          />
-          <div className="flex justify-between items-center mb-3">
-            <p className="text-[10px] font-black text-app-text-light uppercase tracking-widest">Select Subject</p>
-            <button 
-              type="button"
-              onClick={() => setIsManagingSubjects(true)}
-              className="text-[10px] font-black text-sage-dark hover:underline"
-            >
-              Manage
+      <div className="lg:col-span-5 space-y-6">
+        <div className="bg-white p-6 rounded-3xl shadow-sm border border-sage-light sticky top-24">
+          <p className="font-bold text-sm mb-4 text-sage-dark">➕ Add New Task</p>
+          <form onSubmit={(e) => {
+            e.preventDefault();
+            const form = e.target as any;
+            addTask(form.task.value, form.subject.value || 'General');
+            form.reset();
+          }}>
+            <input 
+              name="task"
+              placeholder="What do you need to study?"
+              className="w-full px-4 py-3 rounded-xl border-2 border-sage-light bg-app-bg focus:border-sage-dark outline-none mb-4 text-sm font-bold transition-all"
+            />
+            <div className="flex justify-between items-center mb-3">
+              <p className="text-[10px] font-black text-app-text-light uppercase tracking-widest">Select Subject</p>
+              <button 
+                type="button"
+                onClick={() => setIsManagingSubjects(true)}
+                className="text-[10px] font-black text-sage-dark hover:underline"
+              >
+                Manage
+              </button>
+            </div>
+            <div className="flex gap-2 mb-6 overflow-x-auto pb-1 no-scrollbar">
+              {state.subjects.map((s, idx) => (
+                <label key={s.id} className="flex-shrink-0 cursor-pointer">
+                  <input 
+                    type="radio" 
+                    name="subject" 
+                    value={s.id} 
+                    className="hidden peer" 
+                    defaultChecked={idx === 0} 
+                  />
+                  <span className="px-3 py-2 rounded-xl bg-sage-light/30 text-sage-dark text-[11px] font-bold peer-checked:bg-sage-dark peer-checked:text-white transition-all flex items-center gap-1.5 border border-transparent peer-checked:border-sage-dark">
+                    <div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: s.color }} />
+                    {s.name}
+                  </span>
+                </label>
+              ))}
+            </div>
+            <button className="w-full py-4 bg-gradient-to-br from-sage-dark to-sage text-white rounded-xl font-display shadow-lg shadow-sage/20 hover:brightness-105 transition-all active:scale-[0.98]">
+              Add Task
             </button>
-          </div>
-          <div className="flex gap-2 mb-4 overflow-x-auto pb-1 no-scrollbar">
-            {state.subjects.map((s, idx) => (
-              <label key={s.id} className="flex-shrink-0 cursor-pointer">
-                <input 
-                  type="radio" 
-                  name="subject" 
-                  value={s.id} 
-                  className="hidden peer" 
-                  defaultChecked={idx === 0} 
-                />
-                <span className="px-3 py-1.5 rounded-lg bg-sage-light text-sage-dark text-[11px] font-bold peer-checked:bg-sage-dark peer-checked:text-white transition-all flex items-center gap-1.5">
-                  <div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: s.color }} />
-                  {s.name}
-                </span>
-              </label>
-            ))}
-          </div>
-          <button className="w-full py-3 bg-gradient-to-br from-sage-dark to-sage text-white rounded-xl font-display shadow-md">
-            Add Task
-          </button>
-        </form>
+          </form>
+        </div>
       </div>
 
-      <div className="space-y-3">
+      <div className="lg:col-span-7 space-y-3">
         {state.tasks.map(task => {
           const subject = state.subjects.find(s => s.id === task.subjectId);
           return (

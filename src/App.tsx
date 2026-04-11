@@ -475,28 +475,67 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-app-bg text-app-text font-sans pb-24 max-w-md mx-auto relative shadow-2xl overflow-x-hidden">
-      {/* Header */}
-      {view === 'home' && (
-        <header className="p-6 flex justify-between items-center bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-sage-light/50">
-          <div className="flex items-center gap-2.5">
-            <div>
-              <h1 className="text-xl font-display leading-none text-sage-dark">Professor Paws</h1>
-              <p className="text-[10px] font-black text-app-text-light uppercase tracking-widest mt-0.5">Study with me!</p>
-            </div>
+    <div className="min-h-screen bg-app-bg text-app-text font-sans relative overflow-x-hidden flex flex-col md:flex-row">
+      {/* Sidebar for Desktop */}
+      <aside className="hidden md:flex w-64 flex-col bg-white border-r border-sage-light p-6 sticky top-0 h-screen z-50">
+        <div className="mb-10">
+          <h1 className="text-2xl font-display leading-none text-sage-dark">Professor Paws</h1>
+          <p className="text-[10px] font-black text-app-text-light uppercase tracking-widest mt-1">Study with me!</p>
+        </div>
+
+        <div className="flex flex-col gap-2 flex-1">
+          <NavButton active={view === 'home'} onClick={() => setView('home')} icon={<Home size={22} />} label="Home" vertical={false} />
+          <NavButton active={view === 'timer'} onClick={() => setView('timer')} icon={<Timer size={22} />} label="Focus" vertical={false} />
+          <NavButton active={view === 'tasks'} onClick={() => setView('tasks')} icon={<ClipboardList size={22} />} label="Tasks" vertical={false} />
+          <NavButton active={view === 'shop'} onClick={() => setView('shop')} icon={<ShoppingBag size={22} />} label="Shop" vertical={false} />
+          <NavButton active={view === 'profile'} onClick={() => setView('profile')} icon={<UserCircle size={22} />} label="Profile" vertical={false} />
+        </div>
+
+        <div className="mt-auto pt-6 border-t border-sage-light/50 space-y-4">
+          <div className="flex items-center justify-between bg-clay-light/30 px-4 py-3 rounded-2xl text-clay font-black text-sm border border-clay/10">
+            <div className="flex items-center gap-2"><Flame size={18} /> Streak</div>
+            <span>{state.streak}</span>
           </div>
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5 bg-clay-light px-3 py-1.5 rounded-full text-clay font-black text-xs shadow-sm border border-clay/10">
-              <Flame size={14} /> {state.streak}
+          <div className="flex items-center justify-between bg-amber-light/30 px-4 py-3 rounded-2xl text-amber font-black text-sm border border-amber/10">
+            <div className="flex items-center gap-2"><Coins size={18} /> Coins</div>
+            <span>{state.coins}</span>
+          </div>
+        </div>
+      </aside>
+
+      <div className="flex-1 flex flex-col min-w-0">
+        {/* Header (Mobile Only) */}
+        {view === 'home' && (
+          <header className="p-6 flex justify-between items-center bg-white/80 backdrop-blur-md sticky top-0 z-40 border-b border-sage-light/50 md:hidden">
+            <div className="flex items-center gap-2.5">
+              <div>
+                <h1 className="text-xl font-display leading-none text-sage-dark">Professor Paws</h1>
+                <p className="text-[10px] font-black text-app-text-light uppercase tracking-widest mt-0.5">Study with me!</p>
+              </div>
             </div>
-            <div className="flex items-center gap-1.5 bg-amber-light px-3 py-1.5 rounded-full text-amber font-black text-xs shadow-sm border border-amber/10">
-              <Coins size={14} /> {state.coins}
+            <div className="flex items-center gap-3">
+              <div className="flex items-center gap-1.5 bg-clay-light px-3 py-1.5 rounded-full text-clay font-black text-xs shadow-sm border border-clay/10">
+                <Flame size={14} /> {state.streak}
+              </div>
+              <div className="flex items-center gap-1.5 bg-amber-light px-3 py-1.5 rounded-full text-amber font-black text-xs shadow-sm border border-amber/10">
+                <Coins size={14} /> {state.coins}
+              </div>
             </div>
+          </header>
+        )}
+
+        {/* Desktop Header (Hidden on Mobile) */}
+        <header className="hidden md:flex p-8 justify-between items-center bg-transparent z-40">
+          <div className="flex flex-col">
+            <h2 className="text-3xl font-display text-sage-dark capitalize">{view}</h2>
+            <p className="text-xs font-bold text-app-text-light">Welcome back, {state.slothName}!</p>
+          </div>
+          <div className="flex items-center gap-4">
+            {/* Desktop specific header items if any */}
           </div>
         </header>
-      )}
 
-      <main className={cn("p-6", view === 'timer' && "p-4")}>
+        <main className={cn("p-6 pb-24 md:pb-8 max-w-5xl mx-auto w-full", view === 'timer' && "p-4 md:p-8")}>
         <AnimatePresence mode="wait">
           {view === 'home' && (
             <HomeView 
@@ -574,8 +613,8 @@ export default function App() {
         </AnimatePresence>
       </main>
 
-      {/* Navigation */}
-      <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-sage-light px-4 py-2 flex justify-around items-center z-50 max-w-md mx-auto shadow-[0_-4px_20px_rgba(130,150,130,0.1)]">
+      {/* Navigation (Mobile Only) */}
+      <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-sage-light px-4 py-2 flex justify-around items-center z-50 max-w-md mx-auto shadow-[0_-4px_20px_rgba(130,150,130,0.1)] md:hidden">
         <NavButton active={view === 'home'} onClick={() => setView('home')} icon={<Home size={20} />} label="Home" />
         <NavButton active={view === 'timer'} onClick={() => setView('timer')} icon={<Timer size={20} />} label="Focus" />
         <NavButton active={view === 'tasks'} onClick={() => setView('tasks')} icon={<ClipboardList size={20} />} label="Tasks" />
@@ -611,6 +650,7 @@ export default function App() {
         state={state}
         earnedCoins={earnedCoins}
       />
+      </div>
     </div>
   );
 }

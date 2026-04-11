@@ -106,8 +106,9 @@ export const SignupView = ({ onSignup, setAuthView }: SignupViewProps) => {
   };
 
   return (
-    <div className="min-h-screen bg-[#faf7f2] flex flex-col p-8 overflow-y-auto">
-      <div className="text-center mb-8">
+    <div className="min-h-screen bg-[#faf7f2] flex flex-col p-8 overflow-y-auto justify-center items-center">
+      <div className="w-full max-w-md">
+        <div className="text-center mb-8">
         <motion.div 
           animate={{ y: [0, -7, 0] }}
           transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
@@ -213,9 +214,10 @@ export const SignupView = ({ onSignup, setAuthView }: SignupViewProps) => {
         </div>
       </div>
 
-      <p className="text-center text-sm text-app-text-light font-semibold">
-        Already have an account? <span onClick={() => setAuthView('login')} className="text-sage-dark font-extrabold cursor-pointer">Sign in</span>
-      </p>
+        <p className="text-center text-sm text-app-text-light font-semibold">
+          Already have an account? <span onClick={() => setAuthView('login')} className="text-sage-dark font-extrabold cursor-pointer">Sign in</span>
+        </p>
+      </div>
     </div>
   );
 };

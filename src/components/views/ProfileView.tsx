@@ -76,7 +76,7 @@ export const ProfileView = ({ state, onLogout, updateState, subjectStats, weekDa
 
       {activeTab === 'stats' ? (
         <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             {[
               { icon: <BookOpen size={20} />, label: 'Total Focus', value: (state.totalMinutes/60).toFixed(1) + 'h', bg: 'bg-sage-light/40', color: 'text-sage-dark' },
               { icon: <Flame size={20} />, label: 'Day Streak', value: state.streak, bg: 'bg-clay-light/40', color: 'text-clay' },
@@ -95,47 +95,49 @@ export const ProfileView = ({ state, onLogout, updateState, subjectStats, weekDa
             ))}
           </div>
 
-          <div className="bg-white p-6 rounded-[2.5rem] shadow-sm border border-sage-light">
-            <p className="font-black text-sm text-app-text mb-4">Weekly Activity</p>
-            <div className="h-48 w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={weekData}>
-                  <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 10 }} />
-                  <YAxis hide />
-                  <Tooltip />
-                  {state.subjects.map(sub => (
-                    <Bar key={sub.id} dataKey={sub.id} stackId="a" fill={sub.color} radius={[2, 2, 0, 0]} />
-                  ))}
-                </BarChart>
-              </ResponsiveContainer>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="bg-white p-6 rounded-[2.5rem] shadow-sm border border-sage-light">
+              <p className="font-black text-sm text-app-text mb-4">Weekly Activity</p>
+              <div className="h-48 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={weekData}>
+                    <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 10 }} />
+                    <YAxis hide />
+                    <Tooltip />
+                    {state.subjects.map(sub => (
+                      <Bar key={sub.id} dataKey={sub.id} stackId="a" fill={sub.color} radius={[2, 2, 0, 0]} />
+                    ))}
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
             </div>
-          </div>
 
-          <div className="bg-white p-6 rounded-[2.5rem] shadow-sm border border-sage-light">
-            <p className="font-black text-sm text-app-text mb-4">Subject Breakdown</p>
-            <div className="space-y-4">
-              {subjectStats.map(stat => (
-                <div key={stat.id}>
-                  <div className="flex justify-between text-xs font-bold mb-1">
-                    <span>{stat.name}</span>
-                    <span>{stat.minutes}m</span>
+            <div className="bg-white p-6 rounded-[2.5rem] shadow-sm border border-sage-light">
+              <p className="font-black text-sm text-app-text mb-4">Subject Breakdown</p>
+              <div className="space-y-4">
+                {subjectStats.map(stat => (
+                  <div key={stat.id}>
+                    <div className="flex justify-between text-xs font-bold mb-1">
+                      <span>{stat.name}</span>
+                      <span>{stat.minutes}m</span>
+                    </div>
+                    <div className="w-full bg-app-bg h-2 rounded-full overflow-hidden">
+                      <div 
+                        className="h-full rounded-full" 
+                        style={{ 
+                          width: `${state.totalMinutes > 0 ? (stat.minutes / state.totalMinutes) * 100 : 0}%`,
+                          backgroundColor: stat.color 
+                        }} 
+                      />
+                    </div>
                   </div>
-                  <div className="w-full bg-app-bg h-2 rounded-full overflow-hidden">
-                    <div 
-                      className="h-full rounded-full" 
-                      style={{ 
-                        width: `${state.totalMinutes > 0 ? (stat.minutes / state.totalMinutes) * 100 : 0}%`,
-                        backgroundColor: stat.color 
-                      }} 
-                    />
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
         </div>
       ) : (
-        <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+        <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500 lg:grid lg:grid-cols-2 lg:gap-6 lg:space-y-0">
           <div className="bg-white rounded-[2.5rem] p-6 shadow-[0_2px_12px_rgba(130,150,130,0.1)] border border-sage-light">
             <p className="font-bold text-sage-dark text-sm mb-4 ml-1">🦥 Sloth Name</p>
             <input 

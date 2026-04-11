@@ -116,118 +116,120 @@ export const TimerView = ({
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -10 }}
-        className="space-y-6 flex flex-col items-center w-full relative z-10"
+        className="space-y-6 lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-12 lg:items-center w-full relative z-10"
       >
-        {/* Mode Switcher - Now at the top */}
-        {!isActive && (
-          <div className="flex bg-sage-light/30 p-1 rounded-2xl w-full max-w-[220px] border border-sage-light/50 backdrop-blur-sm">
-            <button 
-              onClick={() => { setTimerType('focus'); setIsActive(false); }}
-              className={cn(
-                "flex-1 py-2 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-2", 
-                timerType === 'focus' 
-                  ? "bg-white text-sage-dark shadow-md shadow-sage/10" 
-                  : "text-app-text-light hover:text-sage-dark"
-              )}
-            >
-              Focus
-            </button>
-            <button 
-              onClick={() => { setTimerType('break'); setIsActive(false); }}
-              className={cn(
-                "flex-1 py-2 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-2", 
-                timerType === 'break' 
-                  ? "bg-white text-amber shadow-md shadow-amber/10" 
-                  : "text-app-text-light hover:text-amber"
-              )}
-            >
-              Break
-            </button>
-          </div>
-        )}
-
-        {/* Pomodoro Timer - No circle */}
-        <div className="relative flex flex-col items-center justify-center py-4">
-          <div className="text-center mb-2">
-            <p className={cn(
-              "text-[10px] font-black uppercase tracking-[0.2em] mb-1",
-              timerType === 'focus' ? "text-sage-dark/60" : "text-amber/60"
-            )}>
-              {timerType === 'focus' ? 'Deep Work' : 'Rest Time'}
-            </p>
-          </div>
-          
-          <motion.div 
-            key={timeLeft}
-            initial={{ scale: 0.95, opacity: 0.8 }}
-            animate={{ scale: 1, opacity: 1 }}
-            className={cn(
-              "text-7xl font-display tracking-tight tabular-nums drop-shadow-sm",
-              timerType === 'focus' ? "text-sage-dark" : "text-amber"
-            )}
-          >
-            {formatTime(timeLeft)}
-          </motion.div>
-          
-          <div className="flex items-center gap-4 mt-6">
-            <button 
-              onClick={resetTimer}
-              className="p-3 rounded-full bg-white border border-sage-light/50 text-sage-dark hover:bg-sage-light/20 transition-all active:scale-90 shadow-sm"
-              title="Reset Timer"
-            >
-              <RotateCcw size={20} />
-            </button>
-            
-            <button 
-              onClick={isActive ? pauseTimer : startTimer}
-              className={cn(
-                "w-16 h-16 rounded-full flex items-center justify-center text-white shadow-xl transition-all active:scale-95 hover:brightness-110",
-                isActive 
-                  ? (timerType === 'focus' ? "bg-clay shadow-clay/20" : "bg-clay shadow-clay/20") 
-                  : (timerType === 'focus' ? "bg-sage-dark shadow-sage/20" : "bg-amber shadow-amber/20")
-              )}
-            >
-              {isActive ? <Pause size={28} fill="currentColor" /> : <Play size={28} className="ml-1" fill="currentColor" />}
-            </button>
-          </div>
-        </div>
-
-        {/* Sloth Character */}
-        <div className="relative w-full flex justify-center">
-          <SlothCharacter 
-            mood={mood} 
-            equippedItems={state.equippedItemIds} 
-            hunger={state.hunger}
-            onFeed={() => setShowFeedModal(true)}
-            slothName={state.slothName}
-            color={state.avatarColor}
-            isStudying={isActive && timerType === 'focus'}
-            className="max-w-[200px]"
-            showBackground={false}
-            showFeedButton={false}
-          />
-          
-          {/* Subtle status indicator */}
-          {isActive && (
-            <motion.div 
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="absolute -bottom-2 bg-white/80 backdrop-blur-sm px-4 py-1 rounded-full border border-sage-light/30 shadow-sm"
-            >
-              <p className="text-[10px] font-bold text-sage-dark flex items-center gap-1.5">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sage opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-sage-dark"></span>
-                </span>
-                {timerType === 'focus' ? 'Studying with Sloth...' : 'Resting with Sloth...'}
-              </p>
-            </motion.div>
+        <div className="flex flex-col items-center space-y-6">
+          {/* Mode Switcher - Now at the top */}
+          {!isActive && (
+            <div className="flex bg-sage-light/30 p-1 rounded-2xl w-full max-w-[220px] border border-sage-light/50 backdrop-blur-sm">
+              <button 
+                onClick={() => { setTimerType('focus'); setIsActive(false); }}
+                className={cn(
+                  "flex-1 py-2 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-2", 
+                  timerType === 'focus' 
+                    ? "bg-white text-sage-dark shadow-md shadow-sage/10" 
+                    : "text-app-text-light hover:text-sage-dark"
+                )}
+              >
+                Focus
+              </button>
+              <button 
+                onClick={() => { setTimerType('break'); setIsActive(false); }}
+                className={cn(
+                  "flex-1 py-2 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-2", 
+                  timerType === 'break' 
+                    ? "bg-white text-amber shadow-md shadow-amber/10" 
+                    : "text-app-text-light hover:text-amber"
+                )}
+              >
+                Break
+              </button>
+            </div>
           )}
+
+          {/* Pomodoro Timer - No circle */}
+          <div className="relative flex flex-col items-center justify-center py-4">
+            <div className="text-center mb-2">
+              <p className={cn(
+                "text-[10px] font-black uppercase tracking-[0.2em] mb-1",
+                timerType === 'focus' ? "text-sage-dark/60" : "text-amber/60"
+              )}>
+                {timerType === 'focus' ? 'Deep Work' : 'Rest Time'}
+              </p>
+            </div>
+            
+            <motion.div 
+              key={timeLeft}
+              initial={{ scale: 0.95, opacity: 0.8 }}
+              animate={{ scale: 1, opacity: 1 }}
+              className={cn(
+                "text-7xl md:text-8xl font-display tracking-tight tabular-nums drop-shadow-sm",
+                timerType === 'focus' ? "text-sage-dark" : "text-amber"
+              )}
+            >
+              {formatTime(timeLeft)}
+            </motion.div>
+            
+            <div className="flex items-center gap-4 mt-6">
+              <button 
+                onClick={resetTimer}
+                className="p-3 rounded-full bg-white border border-sage-light/50 text-sage-dark hover:bg-sage-light/20 transition-all active:scale-90 shadow-sm"
+                title="Reset Timer"
+              >
+                <RotateCcw size={20} />
+              </button>
+              
+              <button 
+                onClick={isActive ? pauseTimer : startTimer}
+                className={cn(
+                  "w-16 h-16 md:w-20 md:h-20 rounded-full flex items-center justify-center text-white shadow-xl transition-all active:scale-95 hover:brightness-110",
+                  isActive 
+                    ? (timerType === 'focus' ? "bg-clay shadow-clay/20" : "bg-clay shadow-clay/20") 
+                    : (timerType === 'focus' ? "bg-sage-dark shadow-sage/20" : "bg-amber shadow-amber/20")
+                )}
+              >
+                {isActive ? <Pause size={28} fill="currentColor" /> : <Play size={28} className="ml-1" fill="currentColor" />}
+              </button>
+            </div>
+          </div>
+
+          {/* Sloth Character */}
+          <div className="relative w-full flex justify-center">
+            <SlothCharacter 
+              mood={mood} 
+              equippedItems={state.equippedItemIds} 
+              hunger={state.hunger}
+              onFeed={() => setShowFeedModal(true)}
+              slothName={state.slothName}
+              color={state.avatarColor}
+              isStudying={isActive && timerType === 'focus'}
+              className="max-w-[200px] md:max-w-[240px]"
+              showBackground={false}
+              showFeedButton={false}
+            />
+            
+            {/* Subtle status indicator */}
+            {isActive && (
+              <motion.div 
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="absolute -bottom-2 bg-white/80 backdrop-blur-sm px-4 py-1 rounded-full border border-sage-light/30 shadow-sm"
+              >
+                <p className="text-[10px] font-bold text-sage-dark flex items-center gap-1.5">
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sage opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-sage-dark"></span>
+                  </span>
+                  {timerType === 'focus' ? 'Studying with Sloth...' : 'Resting with Sloth...'}
+                </p>
+              </motion.div>
+            )}
+          </div>
         </div>
 
         {/* Compact Settings */}
         {!isActive && (
-          <div className="w-full space-y-4 pt-2">
+          <div className="w-full space-y-4 pt-2 lg:pt-0">
             {timerType === 'focus' ? (
               <div className="bg-white/60 backdrop-blur-sm p-4 rounded-2xl border border-sage-light/50 shadow-sm">
                 <div className="mb-6">

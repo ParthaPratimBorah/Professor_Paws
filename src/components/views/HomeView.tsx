@@ -46,28 +46,30 @@ export const HomeView = ({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -20 }}
-      className="space-y-6"
+      className="space-y-6 lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-8 lg:items-start"
     >
-      <SlothCharacter 
-        mood={mood} 
-        equippedItems={state.equippedItemIds} 
-        hunger={state.hunger}
-        onFeed={() => setShowFeedModal(true)}
-        slothName={state.slothName}
-        color={state.avatarColor}
-        isStudying={isActive && timerType === 'focus'}
-        className="mb-8 max-w-[340px]"
-      />
+      <div className="flex flex-col items-center lg:items-start space-y-6">
+        <SlothCharacter 
+          mood={mood} 
+          equippedItems={state.equippedItemIds} 
+          hunger={state.hunger}
+          onFeed={() => setShowFeedModal(true)}
+          slothName={state.slothName}
+          color={state.avatarColor}
+          isStudying={isActive && timerType === 'focus'}
+          className="mb-4 max-w-[340px] w-full"
+        />
 
-      <button 
-        onClick={() => setView('timer')}
-        className="w-full py-5 bg-gradient-to-br from-sage-dark to-sage text-white rounded-[2rem] font-display text-xl shadow-xl shadow-sage-dark/20 flex items-center justify-center gap-3 group transition-all hover:scale-[1.02] active:scale-[0.98]"
-      >
-        Start Focus Session
-      </button>
+        <button 
+          onClick={() => setView('timer')}
+          className="w-full py-5 bg-gradient-to-br from-sage-dark to-sage text-white rounded-[2rem] font-display text-xl shadow-xl shadow-sage-dark/20 flex items-center justify-center gap-3 group transition-all hover:scale-[1.02] active:scale-[0.98]"
+        >
+          Start Focus Session
+        </button>
+      </div>
 
       {/* Daily Goal Card */}
-      <div className="bg-white p-6 rounded-[2.5rem] shadow-sm border border-sage-light relative overflow-hidden group">
+      <div className="bg-white p-6 rounded-[2.5rem] shadow-sm border border-sage-light relative overflow-hidden group h-full">
         {/* Background decorative element */}
         <div className="absolute -top-10 -right-10 w-32 h-32 bg-sage-light/10 rounded-full blur-3xl group-hover:bg-sage-light/20 transition-colors" />
         

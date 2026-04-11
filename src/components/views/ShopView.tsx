@@ -95,7 +95,7 @@ export const ShopView = ({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
         {SHOP_ITEMS.filter(i => i.cat === shopTab).map(item => {
           const owned = state.unlockedItemIds.includes(item.id);
           const equipped = state.equippedItemIds.includes(item.id);
